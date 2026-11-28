@@ -6,9 +6,9 @@
 
 ## The final front page
 
-`entry.png` is an original vector-style front page for 27 November 2026 built from 48 verified stories. The layout gives those stories three levels of attention: 3 hero scenes lead the page, 12 drawn cards carry the major reports, and 33 numbered briefs fill out the rest. Together they cover 7 regions and are classified under 10 fields, so the whole day can be read at a glance.
+`entry.png` is an original vector-style front page for 27 November 2026, assembled from 42 verified stories. The reports span 7 regions and are sorted into 10 fields. The layout uses three levels of emphasis: 3 hero scenes open the page, 12 drawn cards carry the major stories, and 27 numbered briefs complete the rundown.
 
-The map pins anchor the reports geographically: every numbered brief corresponds to a marker, and the shared number joins the two. A UTC strip records the timing of the edition, while a date-check footer confirms the page is the 27 Nov 2026 one. Every part is generated from a single fixed dataset, so the pins, numbers, and labels stay consistent on each rebuild.
+Pins on the world map show where the briefs happened: every numbered entry on the page lines up with a marker on the map. A UTC strip records the timing of the edition, and a date-check footer confirms that the page belongs to 27 Nov 2026. Every element comes from one fixed dataset, so the pins, counts, and labels stay consistent whenever the image is rebuilt.
 
 ## Run it
 
@@ -16,7 +16,7 @@ The map pins anchor the reports geographically: every numbered brief corresponds
 node main.ts
 ```
 
-If `/output` is absent the script builds it, writes `entry.png` there, and reports the byte count of the copy. Set `MAKEFUN_OUTPUT_DIR` to direct the image to a different destination.
+If the `/output` folder is missing it is created, then `entry.png` is copied in and the byte count is displayed. Set `MAKEFUN_OUTPUT_DIR` to choose a different destination.
 
 ---
 
