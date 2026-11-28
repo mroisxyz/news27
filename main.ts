@@ -1,21 +1,21 @@
-// Launch file for the make.fun news27 entry.
-// Everything below relies on built-in Node APIs; no dependencies are required.
+// Helper script for the news27 picture entered into make.fun.
+// It depends purely on built-ins, so there is no install step.
 import { copyFileSync, mkdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Resolve the folder this script lives in so the source image is easy to locate.
+// Locate the directory holding this module to find the bundled artwork.
 const ownDir = fileURLToPath(new URL('.', import.meta.url));
 
-// Callers may redirect the destination; otherwise fall back to /output.
+// Pick up the requested output directory, defaulting to /output when unset.
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// Prepare the target folder, including any parent folders that are missing.
+// Make sure that directory exists, creating the whole chain if required.
 mkdirSync(outDir, { recursive: true });
 
-// Transfer the finished infographic into the output folder under its final name.
+// Copy entry.png from beside this script into the chosen output directory.
 copyFileSync(join(ownDir, 'entry.png'), join(outDir, 'entry.png'));
 
-// Check the freshly written copy and print how many bytes it occupies.
+// Read the size of the new copy and print that figure on the console.
 const { size } = statSync(join(outDir, 'entry.png'));
 console.log(`entry.png: ${size} bytes`);

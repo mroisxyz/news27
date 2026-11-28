@@ -4,11 +4,11 @@
 [![rank](https://make.fun/badge/news-image-20261127/mroisxyz/news27/rank.svg)](https://make.fun/bounty/news-image-20261127/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261127)
 [![reward](https://make.fun/badge/news-image-20261127/mroisxyz/news27/reward.svg)](https://make.fun/bounty/news-image-20261127?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261127)
 
-## What this entry is
+## The front page
 
-`entry.png` is a deterministic, original vector infographic covering the news of 27 November 2026. It condenses 42 stories from 8 regions into 10 fields, giving a single-image overview of the day's headlines across politics, diplomacy, business, science, climate, and culture. The artwork is generated from a fixed dataset, so repeating the build produces the same image every time.
+`entry.png` is an original vector-style front page for 27 November 2026. It gathers 42 stories into one glanceable sheet: a world map carries numbered pins that connect each headline to a place, the reports are grouped into 7 regions, and 10 fields give the page its structure. A date check confirms the edition is the 27 Nov 2026 one before the artwork is drawn, so the finished image always matches the intended day.
 
-The `main.ts` script takes the finished picture and drops it into the output folder the make.fun runner looks at. The target is `/output` unless the `MAKEFUN_OUTPUT_DIR` environment variable points somewhere else, and no external packages are needed.
+Use the numbered pins as a legend: find a numeral on the map, then look up the matching numeral in the list to see where the report came from. The map and the lists are generated together from one fixed dataset, which keeps the pins, regions, and field labels consistent on every rebuild.
 
 ## Run it
 
@@ -16,7 +16,7 @@ The `main.ts` script takes the finished picture and drops it into the output fol
 node main.ts
 ```
 
-If the target folder does not exist yet, it is created; afterward `entry.png` is copied and its byte count is printed.
+When `/output` does not exist yet the script makes it, then places `entry.png` inside and reports how large the copied file is. Set `MAKEFUN_OUTPUT_DIR` to send the image somewhere else.
 
 ---
 
