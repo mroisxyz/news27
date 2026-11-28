@@ -1,21 +1,21 @@
-// Hand-off utility for the news27 graphic entered on make.fun.
-// It is written for Node 22 and imports nothing external.
+// Small delivery routine for the news27 graphic on make.fun.
+// It targets Node 22 and pulls in no outside packages.
 import { copyFileSync, mkdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Determine where this module sits so entry.png can be located next to it.
+// Resolve the script's own location to read the image sitting beside it.
 const ownDir = fileURLToPath(new URL('.', import.meta.url));
 
-// Read MAKEFUN_OUTPUT_DIR, falling back to the standard /output location.
+// Choose the output folder from the environment or use /output by default.
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// Create the target directory tree before attempting the copy.
+// Create the destination path, including any missing ancestor folders.
 mkdirSync(outDir, { recursive: true });
 
-// Copy the image from this folder into the prepared destination.
+// Send entry.png into the output folder under the same filename.
 copyFileSync(join(ownDir, 'entry.png'), join(outDir, 'entry.png'));
 
-// Read the metadata of the copy and print its size in bytes.
+// Get the size of the file that was written and print it out.
 const { size } = statSync(join(outDir, 'entry.png'));
 console.log(`entry.png: ${size} bytes`);
